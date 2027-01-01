@@ -73,7 +73,9 @@
     </div>
   }
   @case ('submitting') {
-    <div class="overlay" role="status"><p class="big">Verifying score on the server…</p></div>
+    <div class="overlay" role="status">
+      <p class="big">{{ standalone ? 'Saving score…' : 'Verifying score on the server…' }}</p>
+    </div>
   }
   @case ('results') {
     @if (result(); as r) {
@@ -89,7 +91,9 @@
               <p class="score">{{ formatScore(r.totalScore) }}</p>
               <div class="badges">
                 @if (r.verified) {
-                  <span class="badge ok">✓ Verified by server</span>
+                  @if (!standalone) {
+                    <span class="badge ok">✓ Verified by server</span>
+                  }
                   <span class="badge">Rank #{{ r.rank }}</span>
                 }
                 @if (r.personalBest) {

@@ -51,7 +51,9 @@ The backend refuses to start when a map with an audio file does not name its lic
 
 4. Restart the backend: maps whose slug is not in the database yet are generated on startup. Play
    the map, and watch autoplay, before pushing.
-5. Add a row to [`CREDITS.md`](../CREDITS.md) and to the track table in the [README](../README.md).
+5. Update the live game's copy of the maps: with the backend running on a fresh database
+   (`docker compose down -v && docker compose up -d`), run `tools/export-maps.sh`.
+6. Add a row to [`CREDITS.md`](../CREDITS.md) and to the track table in the [README](../README.md).
 
 ## How the notes are placed
 

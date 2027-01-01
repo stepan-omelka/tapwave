@@ -1,7 +1,13 @@
 # ☁️ Deployment
 
-Tapwave runs for free at [tapwave.onrender.com](https://tapwave.onrender.com): the service on
-[Render](https://render.com), the database on [Neon](https://neon.tech).
+The live game, [tapwave-game.onrender.com](https://tapwave-game.onrender.com), is a static site on
+[Render](https://render.com): the [standalone build](../frontend/README.md#-the-standalone-build), which
+needs no server and no database.
+
+The full version, a service on Render with a database on [Neon](https://neon.tech), is set up but
+**suspended**. All free web services in the Render workspace share 750 instance hours a month, and the
+owner's holiday planner runs around the clock on up to 744 of them. Do not resume the service while it does: once
+the hours run out, Render suspends both until the month ends. A static site uses no instance hours.
 
 > [!IMPORTANT]
 > **No payment method is on file at either provider, and none may ever be added**, not even "just for
@@ -12,11 +18,12 @@ Tapwave runs for free at [tapwave.onrender.com](https://tapwave.onrender.com): t
 
 | What       | Where                                                                                                            | Settings                                                                                         |
 | :--------- | :--------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| Service    | Render web service `tapwave` ([dashboard](https://dashboard.render.com/web/srv-dbpkk7qfngtc73fmrre0)), free plan | Docker from the root `Dockerfile`, Frankfurt, health check `/actuator/health/liveness`, described in `render.yaml` |
+| Live game  | Render static site `tapwave-game`, free                                                                          | root directory `frontend`, build `npm ci && npm run build:standalone`, publish `dist/frontend/browser`, set up by hand, not in `render.yaml` |
+| Service, suspended | Render web service `tapwave` ([dashboard](https://dashboard.render.com/web/srv-dbpkk7qfngtc73fmrre0)), free plan | Docker from the root `Dockerfile`, Frankfurt, health check `/actuator/health/liveness`, described in `render.yaml` |
 | Database   | Neon project `tapwave` ([console](https://console.neon.tech/app/projects/sparkling-credit-05461985)), free plan  | AWS Frankfurt (`aws-eu-central-1`), PostgreSQL 18, direct (unpooled) connection                  |
 | Source     | [github.com/stepan-omelka/tapwave](https://github.com/stepan-omelka/tapwave), branch `main`                     | The Render GitHub app has access, so every push deploys                                          |
 
-The only setting on Render is the secret environment variable `DATABASE_URL`, Neon's **direct**
+The service's only setting on Render is the secret environment variable `DATABASE_URL`, Neon's **direct**
 connection string; see the [backend README](../backend/README.md#️-configuration) for what reads
 it. Flyway needs a session, and Neon's pooler runs in transaction mode, so the pooled URL would not
 work. Render sets `PORT` itself.
@@ -25,6 +32,11 @@ On the owner's machine the same URL is in the git-ignored `.env.local` as `DATAB
 Never print it, put it on a command line or commit it.
 
 ## 🚀 How a deploy happens
+
+A push to `main` that changes `frontend/` rebuilds the static site, **without running the tests**; a commit
+whose message contains `[skip render]` is ignored.
+
+The rest of this section applies to the service, once it is resumed:
 
 1. A push to `main` reaches Render through its GitHub app. A commit whose message contains
    `[skip render]` is ignored.
@@ -50,8 +62,8 @@ Render's numbers are from the workspace's [billing page](https://dashboard.rende
 | Limit                                         | What it means here                                                                                                                                         |
 | :-------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Render: sleeps after 15 minutes without traffic | The first visit afterwards waits a minute or two while the service starts. There is deliberately no keep-awake ping.                                    |
-| Render: 750 instance hours a month            | Per **workspace**, shared with the owner's other free services, so Tapwave must not be kept awake around the clock.                                      |
-| Render: 5 GB outbound bandwidth a month       | Per workspace, and the tightest limit: the songs are 1.5–6.6 MB each. `WebCacheConfig` lets browsers keep bundles for a year and songs for 30 days, and responses are gzipped. If traffic grows, serve the MP3s from GitHub Pages. |
+| Render: 750 instance hours a month            | Per **workspace**, and the owner's holiday planner takes nearly all of them, so the service stays suspended.                                      |
+| Render: 5 GB outbound bandwidth a month       | Per workspace, and the tightest limit: the songs are 1.5–6.6 MB each, so the live game takes them from jsDelivr. Running out would suspend the holiday planner too. |
 | Render: 500 build minutes a month             | Per workspace; a deploy takes about two. Use `[skip render]` for changes that cannot affect the service.                                                 |
 | Neon: scales to zero after 5 idle minutes     | Hikari closes idle connections after a minute (`minimum-idle: 0`), so the database sleeps whenever nobody plays.                                          |
 | Neon: 100 CU-hours a month                    | About 400 hours at the smallest size. Anything that queries the database while nobody plays (a keep-awake ping plus the play-token cleanup that runs every 10 minutes) would spend them. |
@@ -70,7 +82,7 @@ The usage meters are on [dashboard.render.com/billing](https://dashboard.render.
 | Startup fails in Flyway validation                              | An already applied migration file was edited                                        | Revert it and put the change in a new `V<n>__….sql`                                                                       |
 | The new instance goes live, then crashes with `rhythm file … not found` | A map spec names a rhythm file that is not on the classpath; maps are generated after the health check passes | Fix the spec or add the file, and restart the backend locally before pushing again |
 | Startup fails: a map with an audio file has no license          | A new map spec lacks `license` or `source-url`                                      | See [adding a song](./adding-a-song.md)                                                                                    |
-| The site answers 503 or the service shows as suspended          | A workspace limit ran out                                                           | Wait for the next month; check the meters on the billing page                                                             |
+| The live game answers 503                                       | The workspace's bandwidth ran out                                                   | Wait for the next month; check the meters on the billing page                                                             |
 
 ## 🗄️ Working with the live database
 

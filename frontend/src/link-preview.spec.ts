@@ -39,7 +39,7 @@ describe('link preview', () => {
 
   it('points at the bundled image by an absolute URL on the live domain', () => {
     const url = new URL(meta('og:image')!);
-    expect(url.origin).toBe('https://tapwave.onrender.com');
+    expect(url.origin).toBe('https://tapwave-game.onrender.com');
     expect(url.pathname).toBe('/og-image.jpg');
     expect(meta('og:image:type')).toBe('image/jpeg');
   });

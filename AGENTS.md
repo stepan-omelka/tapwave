@@ -15,8 +15,9 @@
   [rules implemented twice](./ARCHITECTURE.md#️-rules-implemented-twice).
 - A map is generated once and never changes, here or in production:
   [Maps](./backend/README.md#️-maps).
-- A push to `main` deploys without running tests, and maps are generated only after the new instance
-  is live: [how a deploy happens](./docs/deployment.md#-how-a-deploy-happens).
+- The live game has no server: it is the [standalone build](./frontend/README.md#-the-standalone-build), and a push to
+  `main` deploys it without running tests. The server's own service on Render stays suspended:
+  [why](./docs/deployment.md).
 - "Offset" and "lead-in" each mean more than one thing: [glossary](./docs/glossary.md).
 
 ## What belongs in an `AGENTS.md`

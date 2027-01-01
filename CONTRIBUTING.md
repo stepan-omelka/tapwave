@@ -82,8 +82,8 @@ the README may start with `README:`.
 
 ### Pushing deploys
 
-**Every push to `main` is a production deploy.** Render rebuilds the Docker image and replaces the
-live service a few minutes later, and the image build skips the tests. So before pushing:
+**Every push to `main` that changes `frontend/` is a production deploy.** Render rebuilds the live game, a
+static site, and the build skips the tests. So before pushing:
 
 1. Run both test suites.
 2. Scan what the push adds for secrets. Stop if a real one matches; documentation placeholders such
