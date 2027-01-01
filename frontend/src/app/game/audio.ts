@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { BeatmapSummary } from '../core/models';
 
 export type HitSound = 'hit' | 'tick' | 'break' | 'bonus';
@@ -34,7 +35,7 @@ export class AudioEngine {
 
   async load(beatmap: BeatmapSummary): Promise<void> {
     if (beatmap.audioUrl) {
-      const response = await fetch(beatmap.audioUrl);
+      const response = await fetchSong(beatmap.audioUrl);
       if (!response.ok) throw new Error(`Could not load ${beatmap.audioUrl} (${response.status})`);
       this.buffer = await this.ctx.decodeAudioData(await response.arrayBuffer());
     } else {
@@ -415,4 +416,12 @@ class SynthTrack {
       }
     }
   }
+}
+
+async function fetchSong(path: string): Promise<Response> {
+  if (environment.songCdn) {
+    const response = await fetch(environment.songCdn + path).catch(() => null);
+    if (response?.ok) return response;
+  }
+  return fetch(path);
 }

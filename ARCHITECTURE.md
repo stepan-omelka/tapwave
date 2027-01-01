@@ -1,7 +1,8 @@
 # 🏛️ Architecture
 
 Tapwave is one Spring Boot service that serves both the Angular game and its REST API from one
-origin, backed by PostgreSQL. The browser plays the song and judges every hit; the server never
+origin, backed by PostgreSQL. The live site is a [standalone build](./frontend/README.md#-the-standalone-build)
+of the same game without the server. The browser plays the song and judges every hit; the server never
 trusts the client's score and recomputes it from per-object results.
 
 This file is an index. Anything specific to one part lives in that part's own `README.md`.
@@ -141,8 +142,10 @@ The tools are [JUnit Jupiter](https://junit.org) with [AssertJ](https://assertj.
 
 | What                         | Runs on                                              | Deployed by                       |
 | :--------------------------- | :--------------------------------------------------- | :-------------------------------- |
-| The service (game and API)   | [Render](https://render.com) free web service, Docker, Frankfurt | every push to `main`  |
+| The live game                | [Render](https://render.com) static site             | every push to `main` that changes `frontend/` |
+| The service (game and API)   | Render free web service, Docker, Frankfurt; **suspended** | nothing while suspended      |
 | PostgreSQL                   | [Neon](https://neon.tech) free plan, Frankfurt        | Flyway, when the service starts   |
 
-Both are free with no card on file. [`docs/deployment.md`](./docs/deployment.md) is the runbook:
+The live game is the frontend's [standalone build](./frontend/README.md#-the-standalone-build), which needs
+neither of the other two. Everything is free with no card on file. [`docs/deployment.md`](./docs/deployment.md) is the runbook:
 the free-tier limits, how to check a deploy, and how to fix the usual failures.

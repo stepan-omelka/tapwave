@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:standalone": "ng build --configuration production,standalone",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

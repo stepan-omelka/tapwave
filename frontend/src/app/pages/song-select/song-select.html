@@ -23,7 +23,7 @@
       @if (showNameError()) {
         1–24 letters, digits, spaces or _ . -
       } @else {
-        Shown on the leaderboard
+        {{ standalone ? 'Scores stay in this browser' : 'Shown on the leaderboard' }}
       }
     </span>
   </div>

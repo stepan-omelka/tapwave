@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { BeatmapSummary, LeaderboardEntry, RecentScore } from '../../core/models';
 import { SettingsService } from '../../core/settings.service';
 import { formatDuration } from '../../core/format';
@@ -58,6 +59,7 @@ export class SongSelect {
   private readonly nameInput = viewChild.required<ElementRef<HTMLInputElement>>('nameInput');
 
   protected readonly formatDuration = formatDuration;
+  protected readonly standalone = environment.standalone;
   protected readonly accents = ['var(--cyan)', 'var(--mint)', 'var(--amber)', 'var(--violet)'];
 
   protected readonly stats = computed(() => {

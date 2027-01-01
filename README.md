@@ -1,8 +1,8 @@
 # Tapwave
 
-**Play it: [tapwave.onrender.com](https://tapwave.onrender.com)** — free hosting, so the first visit after a quiet spell waits a minute or two while the server starts ([how it's deployed](docs/deployment.md)).
+**Play it: [tapwave-game.onrender.com](https://tapwave-game.onrender.com)** — the live game runs entirely in the browser and keeps your scores there. The full version, with a server that verifies scores for a shared leaderboard, runs [locally](CONTRIBUTING.md#-development) ([why](docs/deployment.md)).
 
-A browser rhythm game in the circle-clicking genre: hit circles as their approach ring closes, follow sliders, spin spinners — keep the combo, keep your HP up. Scores go to a server-verified leaderboard.
+A browser rhythm game in the circle-clicking genre: hit circles as their approach ring closes, follow sliders, spin spinners — keep the combo, keep your HP up. With the server running, scores go to a server-verified leaderboard.
 
 Tapwave is an original game. Its gameplay is inspired by the genre that osu! made popular, but it has its own name, visuals and generated maps, and it uses no assets from any other game. Its music is either synthesised live in the browser or openly licensed (CC0 / CC BY 4.0) — see [CREDITS.md](CREDITS.md).
 

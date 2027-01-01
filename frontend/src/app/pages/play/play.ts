@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { ApiService } from '../../core/api.service';
 import { formatScore } from '../../core/format';
 import { BeatmapDetail } from '../../core/models';
@@ -72,6 +73,7 @@ export class Play {
   protected readonly canSkip = signal(false);
   protected readonly autoplay = computed(() => this.auto() === '1' || this.auto() === 'true');
   protected readonly formatScore = formatScore;
+  protected readonly standalone = environment.standalone;
 
   private engine: GameEngine | null = null;
   private audio: AudioEngine | null = null;

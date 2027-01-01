@@ -50,12 +50,25 @@ the backend's; see
 mode the play page logs a console warning when the live, recomputed and server scores differ, and
 exposes the running engine as `window.tapwave`.
 
+## 📴 The standalone build
+
+The live game is `npm run build:standalone`: the same app on a static host, with no server behind it.
+`src/environments/environment.standalone.ts` switches it on.
+
+- **`core/standalone-api.ts` is an HTTP interceptor that answers every `/api` call**, with maps from
+  `static-api/` and scores from `localStorage`. A new endpoint needs an answer there too.
+- `static-api/` holds the maps as the backend generates them. After a change to the maps, run the backend on a
+  fresh database and then `tools/export-maps.sh`; `StandaloneMapsIntegrationTest` fails until the files match.
+- Routes stay behind a `#`, as a static host has no file at `/play/3`.
+- Songs come from jsDelivr, which serves them from this repository, and from the site itself when that fails.
+
 ## 💻 Development
 
 | Command                          | What it does                                                                                 |
 | :------------------------------- | :------------------------------------------------------------------------------------------- |
 | `npm install`                    | install dependencies (npm 11, Node 24)                                                       |
 | `npm start`                      | dev server on <http://localhost:4201>, proxying `/api` to the backend on `:8081` (`proxy.conf.json`) |
+| `npm run build:standalone`       | the live game, [without a server](#-the-standalone-build), into the same folder              |
 | `npx ng build`                   | production build into `dist/frontend/browser/`, with type checks and bundle budgets         |
 | `npx prettier --write src`       | format; `npx prettier --check src` must pass                                                  |
 
@@ -69,6 +82,7 @@ Open `/play/<id>?auto=1` to watch autoplay on a map. Everything else follows
 | `score-keeper.spec.ts`  | the scoring rules and every golden case shared with the backend                                            |
 | `engine.spec.ts`        | the real engine with a fake canvas and audio clock: autoplay and sloppy scripted players score the same live and recomputed; the intro skip |
 | `slider-path.spec.ts`   | slider curves and the ball's position along them                                                            |
+| `standalone-api.spec.ts` | the server's answers given in the browser: scoring, each player's best, recent plays                      |
 | `link-preview.spec.ts`  | the link-preview tags in `index.html` and the 1200 × 630 image they point at on the live domain              |
 
 - Run them once with `npx ng test --watch=false`.
